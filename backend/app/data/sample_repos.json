@@ -1,0 +1,44 @@
+[
+  {
+    "owner": "acme-security",
+    "repo": "vuln-shop",
+    "description": "Demo e-commerce service with intentionally weak patterns for scanner validation.",
+    "files": [
+      {
+        "path": "app/auth.py",
+        "content": "import hashlib\n\ndef login(user, password):\n    hashed = hashlib.md5(password.encode()).hexdigest()\n    if user.password_hash == hashed:\n        return True\n    return False\n"
+      },
+      {
+        "path": "app/db.py",
+        "content": "def get_user(conn, username):\n    query = \"SELECT * FROM users WHERE username = '\" + username + \"'\"\n    return conn.execute(query)\n"
+      },
+      {
+        "path": "app/tools.py",
+        "content": "def run_template(template, context):\n    return eval(template)\n"
+      },
+      {
+        "path": "app/network.py",
+        "content": "import requests\n\ndef fetch_data(url):\n    return requests.get(url, verify=False)\n"
+      }
+    ]
+  },
+  {
+    "owner": "northwind-labs",
+    "repo": "ci-automation",
+    "description": "Automation project with CI scripts and API integrations for pull requests.",
+    "files": [
+      {
+        "path": "src/main.js",
+        "content": "function processInput(script) {\n  return eval(script)\n}\n"
+      },
+      {
+        "path": "src/config.ts",
+        "content": "export const api_key = \"hardcoded-demo-secret-value\";\nexport const debug = True;\n"
+      },
+      {
+        "path": "scripts/deploy.py",
+        "content": "import pickle\n\ndef restore(blob):\n    return pickle.loads(blob)\n"
+      }
+    ]
+  }
+]
